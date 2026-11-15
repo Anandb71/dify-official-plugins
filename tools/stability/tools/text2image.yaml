@@ -28,7 +28,7 @@ parameters:
   name: prompt
   required: true
   type: string
-- default: sd3-turbo
+- default: sd3.5-large-turbo
   form: form
   human_description:
     en_US: Model for generating images
@@ -47,15 +47,20 @@ parameters:
       zh_Hans: Core
     value: core
   - label:
-      en_US: Stable Diffusion 3
-      pt_BR: Stable Diffusion 3
-      zh_Hans: Stable Diffusion 3
-    value: sd3
+      en_US: Stable Diffusion 3.5 Large
+      pt_BR: Stable Diffusion 3.5 Large
+      zh_Hans: Stable Diffusion 3.5 Large
+    value: sd3.5-large
   - label:
-      en_US: Stable Diffusion 3 Turbo
-      pt_BR: Stable Diffusion 3 Turbo
-      zh_Hans: Stable Diffusion 3 Turbo
-    value: sd3-turbo
+      en_US: Stable Diffusion 3.5 Medium
+      pt_BR: Stable Diffusion 3.5 Medium
+      zh_Hans: Stable Diffusion 3.5 Medium
+    value: sd3.5-medium
+  - label:
+      en_US: Stable Diffusion 3.5 Large Turbo
+      pt_BR: Stable Diffusion 3.5 Large Turbo
+      zh_Hans: Stable Diffusion 3.5 Large Turbo
+    value: sd3.5-large-turbo
   required: true
   type: select
 - default: bad art, ugly, deformed, watermark, duplicated, discontinuous lines

@@ -11,9 +11,10 @@ class StableDiffusionTool(Tool, BaseStabilityAuthorization):
     """
 
     model_endpoint_map: dict[str, str] = {
-        "sd3": "https://api.stability.ai/v2beta/stable-image/generate/sd3",
-        "sd3-turbo": "https://api.stability.ai/v2beta/stable-image/generate/sd3",
-        "core": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "sd3.5-large": "/v2beta/stable-image/generate/sd3",
+        "sd3.5-medium": "/v2beta/stable-image/generate/sd3",
+        "sd3.5-large-turbo": "/v2beta/stable-image/generate/sd3",
+        "core": "/v2beta/stable-image/generate/core",
     }
 
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage,None,None]:
@@ -28,12 +29,13 @@ class StableDiffusionTool(Tool, BaseStabilityAuthorization):
             "output_format": "png",
         }
         model = tool_parameters.get("model", "core")
-        if model in {"sd3", "sd3-turbo"}:
-            payload["model"] = tool_parameters.get("model")
-        if model != "sd3-turbo":
+        model = {"sd3": "sd3.5-large", "sd3-turbo": "sd3.5-large-turbo"}.get(model, model)
+        if model.startswith("sd3.5-"):
+            payload["model"] = model
+        if model != "sd3.5-large-turbo":
             payload["negative_prompt"] = tool_parameters.get("negative_prompt", "")
         response = post(
-            self.model_endpoint_map[tool_parameters.get("model", "core")],
+            self.get_base_url(self.runtime.credentials) + self.model_endpoint_map[model],
             headers={"accept": "image/*", **self.generate_authorization_headers(self.runtime.credentials)},
             files={key: (None, str(value)) for (key, value) in payload.items()},
             timeout=(5, 30),

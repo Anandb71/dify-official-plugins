@@ -1,9 +1,9 @@
 credentials_for_provider:
   api_key:
     help:
-      en_US: Get your API key from Stability
-      pt_BR: Get your API key from Stability
-      zh_Hans: 从 Stability 获取你的 API key
+      en_US: Get your API key from Comfy. Authentication and credits are checked on generation.
+      pt_BR: Get your API key from Comfy. Authentication and credits are checked on generation.
+      zh_Hans: 从 Comfy 获取你的 API key
     label:
       en_US: API key
       pt_BR: API key
@@ -14,7 +14,20 @@ credentials_for_provider:
       zh_Hans: 请输入你的 API key
     required: true
     type: secret-input
-    url: https://platform.stability.ai/account/keys
+    url: https://platform.comfy.org/profile/api-keys
+  base_url:
+    label:
+      en_US: API base URL
+      pt_BR: API base URL
+      zh_Hans: API 基础 URL
+    help:
+      en_US: Defaults to https://stability.comfy.org. Use a key for the selected endpoint.
+      pt_BR: Defaults to https://stability.comfy.org. Use a key for the selected endpoint.
+      zh_Hans: 默认为 https://stability.comfy.org。请使用对应端点的 API key。
+    placeholder:
+      en_US: https://stability.comfy.org
+    required: false
+    type: text-input
 extra:
   python:
     source: provider/stability.py
